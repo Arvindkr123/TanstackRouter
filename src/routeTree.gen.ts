@@ -10,20 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as SettingsRouteRouteImport } from './routes/settings/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsPasswordRouteImport } from './routes/settings_/password'
-import { Route as SettingsProfileRouteImport } from './routes/settings/profile'
-import { Route as SettingsPaymentRouteImport } from './routes/settings/payment'
+import { Route as SettingsLayoutSettingsRouteRouteImport } from './routes/_settingsLayout/settings/route'
+import { Route as SettingsLayoutSettingsProfileRouteImport } from './routes/_settingsLayout/settings/profile'
+import { Route as SettingsLayoutSettingsPaymentRouteImport } from './routes/_settingsLayout/settings/payment'
 
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRouteRoute = SettingsRouteRouteImport.update({
-  id: '/settings',
-  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -36,73 +31,81 @@ const SettingsPasswordRoute = SettingsPasswordRouteImport.update({
   path: '/settings/password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsProfileRoute = SettingsProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => SettingsRouteRoute,
-} as any)
-const SettingsPaymentRoute = SettingsPaymentRouteImport.update({
-  id: '/payment',
-  path: '/payment',
-  getParentRoute: () => SettingsRouteRoute,
-} as any)
+const SettingsLayoutSettingsRouteRoute =
+  SettingsLayoutSettingsRouteRouteImport.update({
+    id: '/_settingsLayout/settings',
+    path: '/settings',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SettingsLayoutSettingsProfileRoute =
+  SettingsLayoutSettingsProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => SettingsLayoutSettingsRouteRoute,
+  } as any)
+const SettingsLayoutSettingsPaymentRoute =
+  SettingsLayoutSettingsPaymentRouteImport.update({
+    id: '/payment',
+    path: '/payment',
+    getParentRoute: () => SettingsLayoutSettingsRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/settings': typeof SettingsRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/settings/payment': typeof SettingsPaymentRoute
-  '/settings/profile': typeof SettingsProfileRoute
+  '/settings': typeof SettingsLayoutSettingsRouteRouteWithChildren
   '/settings/password': typeof SettingsPasswordRoute
+  '/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
+  '/settings/profile': typeof SettingsLayoutSettingsProfileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/settings': typeof SettingsRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/settings/payment': typeof SettingsPaymentRoute
-  '/settings/profile': typeof SettingsProfileRoute
+  '/settings': typeof SettingsLayoutSettingsRouteRouteWithChildren
   '/settings/password': typeof SettingsPasswordRoute
+  '/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
+  '/settings/profile': typeof SettingsLayoutSettingsProfileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/settings': typeof SettingsRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/settings/payment': typeof SettingsPaymentRoute
-  '/settings/profile': typeof SettingsProfileRoute
+  '/_settingsLayout/settings': typeof SettingsLayoutSettingsRouteRouteWithChildren
   '/settings_/password': typeof SettingsPasswordRoute
+  '/_settingsLayout/settings/payment': typeof SettingsLayoutSettingsPaymentRoute
+  '/_settingsLayout/settings/profile': typeof SettingsLayoutSettingsProfileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/settings'
     | '/about'
+    | '/settings'
+    | '/settings/password'
     | '/settings/payment'
     | '/settings/profile'
-    | '/settings/password'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/settings'
     | '/about'
+    | '/settings'
+    | '/settings/password'
     | '/settings/payment'
     | '/settings/profile'
-    | '/settings/password'
   id:
     | '__root__'
     | '/'
-    | '/settings'
     | '/about'
-    | '/settings/payment'
-    | '/settings/profile'
+    | '/_settingsLayout/settings'
     | '/settings_/password'
+    | '/_settingsLayout/settings/payment'
+    | '/_settingsLayout/settings/profile'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SettingsRouteRoute: typeof SettingsRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  SettingsLayoutSettingsRouteRoute: typeof SettingsLayoutSettingsRouteRouteWithChildren
   SettingsPasswordRoute: typeof SettingsPasswordRoute
 }
 
@@ -113,13 +116,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -136,41 +132,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/settings/profile': {
-      id: '/settings/profile'
+    '/_settingsLayout/settings': {
+      id: '/_settingsLayout/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsLayoutSettingsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_settingsLayout/settings/profile': {
+      id: '/_settingsLayout/settings/profile'
       path: '/profile'
       fullPath: '/settings/profile'
-      preLoaderRoute: typeof SettingsProfileRouteImport
-      parentRoute: typeof SettingsRouteRoute
+      preLoaderRoute: typeof SettingsLayoutSettingsProfileRouteImport
+      parentRoute: typeof SettingsLayoutSettingsRouteRoute
     }
-    '/settings/payment': {
-      id: '/settings/payment'
+    '/_settingsLayout/settings/payment': {
+      id: '/_settingsLayout/settings/payment'
       path: '/payment'
       fullPath: '/settings/payment'
-      preLoaderRoute: typeof SettingsPaymentRouteImport
-      parentRoute: typeof SettingsRouteRoute
+      preLoaderRoute: typeof SettingsLayoutSettingsPaymentRouteImport
+      parentRoute: typeof SettingsLayoutSettingsRouteRoute
     }
   }
 }
 
-interface SettingsRouteRouteChildren {
-  SettingsPaymentRoute: typeof SettingsPaymentRoute
-  SettingsProfileRoute: typeof SettingsProfileRoute
+interface SettingsLayoutSettingsRouteRouteChildren {
+  SettingsLayoutSettingsPaymentRoute: typeof SettingsLayoutSettingsPaymentRoute
+  SettingsLayoutSettingsProfileRoute: typeof SettingsLayoutSettingsProfileRoute
 }
 
-const SettingsRouteRouteChildren: SettingsRouteRouteChildren = {
-  SettingsPaymentRoute: SettingsPaymentRoute,
-  SettingsProfileRoute: SettingsProfileRoute,
-}
+const SettingsLayoutSettingsRouteRouteChildren: SettingsLayoutSettingsRouteRouteChildren =
+  {
+    SettingsLayoutSettingsPaymentRoute: SettingsLayoutSettingsPaymentRoute,
+    SettingsLayoutSettingsProfileRoute: SettingsLayoutSettingsProfileRoute,
+  }
 
-const SettingsRouteRouteWithChildren = SettingsRouteRoute._addFileChildren(
-  SettingsRouteRouteChildren,
-)
+const SettingsLayoutSettingsRouteRouteWithChildren =
+  SettingsLayoutSettingsRouteRoute._addFileChildren(
+    SettingsLayoutSettingsRouteRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SettingsRouteRoute: SettingsRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  SettingsLayoutSettingsRouteRoute:
+    SettingsLayoutSettingsRouteRouteWithChildren,
   SettingsPasswordRoute: SettingsPasswordRoute,
 }
 export const routeTree = rootRouteImport
