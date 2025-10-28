@@ -5,5 +5,5 @@ export const Route = createFileRoute('/_settingsLayout/settings/profile')({
 })
 
 function RouteComponent() {
-  return <div className='p-2 bg-amber-700'>Hello '/settings/profile'!</div>
+  return <div>Hello "/_settingsLayout/settings/profile"!</div>
 }
